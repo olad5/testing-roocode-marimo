@@ -2,6 +2,8 @@
 # requires-python = ">=3.13"
 # dependencies = [
 #     "marimo>=0.17.0",
+#     "pandas==2.3.3",
+#     "plotly==6.4.0",
 #     "pyzmq",
 # ]
 # ///
@@ -15,12 +17,14 @@ app = marimo.App()
 @app.cell
 def import_pd():
     import pandas as pd
-    return pd
+    return (pd,)
+
 
 @app.cell
 def import_px():
     import plotly.express as px
-    return px
+    return (px,)
+
 
 @app.cell
 def sales_data(pd):
