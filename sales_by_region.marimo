@@ -1,0 +1,21 @@
+# Sales by Region Bar Chart
+
+This Marimo app visualizes sample sales data by region using a bar chart.
+
+---
+
+# Cell 1: Import libraries
+import pandas as pd
+import plotly.express as px
+import marimo as mo
+
+# Cell 2: Sample sales data
+data = {
+    "Region": ["North", "South", "East", "West", "Central"],
+    "Sales": [15000, 12000, 18000, 10000, 14000]
+}
+df = pd.DataFrame(data)
+
+# Cell 3: Bar chart visualization
+fig = px.bar(df, x="Region", y="Sales", title="Sales by Region", text_auto=True)
+mo.ui.plotly(fig)
