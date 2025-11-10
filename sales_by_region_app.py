@@ -36,6 +36,11 @@ def sales_data(pd):
     df = pd.DataFrame(data)
     return (df,)
 
+@app.cell
+def total_sales_label(df):
+    import marimo as mo
+    total = df["Sales"].sum()
+    return mo.ui.text(f"<b>Total Sales: {total}</b>", unsafe_allow_html=True)
 
 @app.cell
 def bar_chart(df, px):
